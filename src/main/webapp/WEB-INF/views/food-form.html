@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn mới</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: inline-block; min-width: 120px; }
+        .error { color: #b30000; margin: 8px 0; }
+        .success { color: #007a00; margin: 8px 0; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<h2>Form thêm món ăn mới</h2>
+
+<div class="error" th:if="${imageError}" th:text="${imageError}"></div>
+<div class="success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+<form th:action="@{/foods}" method="post" enctype="multipart/form-data" th:object="${food}">
+    <div class="form-group">
+        <label for="name">Tên món:</label>
+        <input id="name" type="text" th:field="*{name}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="category">Danh mục:</label>
+        <select id="category" th:field="*{category}" required>
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="price">Giá tiền:</label>
+        <input id="price" type="number" min="0" step="1000" th:field="*{price}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="image">Hình ảnh:</label>
+        <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png,image/*" required>
+    </div>
+
+    <button type="submit">Lưu món ăn</button>
+</form>
+
+<h3>Danh sách món hiện có (In-Memory)</h3>
+<table>
+    <thead>
+    <tr>
+        <th>Tên món</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Đường dẫn ảnh đã lưu</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(foods)}">
+        <td colspan="4">Chưa có món ăn nào.</td>
+    </tr>
+    <tr th:each="f : ${foods}">
+        <td th:text="${f.name}"></td>
+        <td th:text="${f.category}"></td>
+        <td th:text="${f.price}"></td>
+        <td th:text="${f.imagePath}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+
